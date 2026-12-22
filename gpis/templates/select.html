@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Set your password' if mode == 'register' else 'Log in' }}{% endblock %}
+{% block content %}
+{% if mode == 'register' %}
+<h1>Set your graphical password</h1>
+<p>Your image was split into {{ n_segments }} regions. Click {{ min_clicks }} to {{ max_clicks }}
+regions in a secret order. Anywhere inside a region counts.</p>
+{% else %}
+<h1>Hi {{ username }}</h1>
+<p>Click your regions in the same order you chose at registration.</p>
+{% endif %}
+<div class="stage">
+  <canvas id="canvas"></canvas>
+</div>
+<p id="status" class="status">0 clicks</p>
+<p>
+  <button class="btn alt" id="undo" type="button">Undo</button>
+  <button class="btn alt" id="clear" type="button">Clear</button>
+  <button class="btn" id="submit" type="button">{{ 'Save password' if mode == 'register' else 'Log in' }}</button>
+</p>
+<p id="error" class="flash" hidden></p>
+<script>
+  window.GPIS = {
+    imageUrl: {{ image_url|tojson }},
+    submitUrl: {{ request.path|tojson }},
+    minClicks: {{ min_clicks }},
+    maxClicks: {{ max_clicks }},
+    showNumbers: {{ 'true' if mode == 'register' else 'false' }}
+  };
+</script>
+<script src="{{ url_for('static', filename='clicks.js') }}"></script>
+{% endblock %}

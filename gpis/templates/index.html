@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Graphical Password Using Image Segmentation</h1>
+<p>Instead of typing a password, you pick an image. The image is split into regions with
+OpenCV segmentation, and your password is the <strong>order</strong> in which you click regions.</p>
+<ol>
+  <li>Register: choose a username and an image.</li>
+  <li>The app segments the image; click 3 to 8 regions in a secret order.</li>
+  <li>Log in by clicking the same regions in the same order. Region boundaries are hidden at login.</li>
+</ol>
+<p><a class="btn" href="{{ url_for('register') }}">Create an account</a>
+   <a class="btn alt" href="{{ url_for('login') }}">Log in</a></p>
+{% endblock %}

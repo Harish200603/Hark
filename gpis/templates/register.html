@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h1>Register</h1>
+<form method="post" enctype="multipart/form-data" class="card">
+  <label>Username <input name="username" required pattern="[A-Za-z0-9_]{3,32}"></label>
+  <label>Upload your own image <input type="file" name="image" accept="image/*"></label>
+  {% if samples %}
+  <p>or pick a sample:</p>
+  <div class="samples">
+    {% for s in samples %}
+    <label class="sample"><input type="radio" name="sample" value="{{ s }}">
+      <img src="{{ url_for('static', filename='samples/' + s) }}" alt="{{ s }}"></label>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <button class="btn" type="submit">Segment image</button>
+</form>
+{% endblock %}
